@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERO Airconditioning | Comfort Engineered To Perform</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              950: '#030712'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    @keyframes flowLine {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes floatAir {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .animate-flow-line {
+      stroke-dasharray: 8, 4;
+      animation: flowLine 1.5s linear infinite;
+    }
+    .animate-float {
+      animation: floatAir 5s ease-in-out infinite;
+    }
+    .glass-panel {
+      background: rgba(11, 15, 30, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(59, 130, 246, 0.15);
+    }
+    /* Custom Range Input Styling */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #3b82f6;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+      transition: background 0.15s ease-in-out;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #60a5fa;
+    }
+  </style>
+</head>
+<body class="bg-[#03060f] text-slate-100 overflow-x-hidden selection:bg-blue-600 selection:text-white">
+
+  <!-- --- TOP HEADER & CONNECTIVITY DECK --- -->
+  <div class="w-full bg-[#050916]/95 border-b border-blue-950/30 py-2.5 px-6 text-xs flex justify-between items-center backdrop-blur-xl z-50 sticky top-0">
+    <div class="flex items-center space-x-6">
+      <span class="flex items-center text-blue-400 font-bold tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-blue-500 mr-2 animate-ping"></span>
+        Aero Climate Core
+      </span>
+      <span class="hidden md:inline text-slate-800">|</span>
+      <span class="hidden md:flex items-center text-slate-400 space-x-2">
+        <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Sydney Hills District, NSW</span>
+      </span>
+    </div>
+    
+    <div class="flex items-center space-x-6">
+      <div class="flex items-center space-x-2 text-blue-400">
+        <div class="flex text-yellow-500 space-x-0.5">
+          <span>★</span><span>★</span><span><span>★</span></span><span>★</span><span>★</span>
+        </div>
+        <span class="font-extrabold font-mono">5.0 Star Standard</span>
+        <span class="text-slate-500 text-[10px] hidden sm:inline">(20 Verified Commissions)</span>
+      </div>
+      
+      <a href="tel:0413990938" class="hover:text-blue-300 transition-all duration-300 flex items-center space-x-2 bg-blue-500/10 hover:bg-blue-500/15 px-4 py-1.5 rounded-full border border-blue-500/30">
+        <svg class="w-3.5 h-3.5 text-blue-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 011.94.724l-.547 3.522a1 1 0 01-1.012.839H6.07a8 8 0 005.816 5.816v-.66a1 1 0 01.839-1.012l3.49-.547a1 1 0 011.129 1.243V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span class="font-bold tracking-wider font-mono">0413 990 938</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- --- EXECUTIVE HEADER NAVIGATION --- -->
+  <header class="w-full border-b border-slate-900/40 bg-gradient-to-b from-[#03060f] to-transparent px-6 py-5 flex justify-between items-center z-45 relative">
+    <div class="flex items-baseline space-x-2 cursor-pointer" onclick="switchTab('home')">
+      <h1 class="text-2xl font-light tracking-widest text-slate-150 uppercase">
+        A E R O
+      </h1>
+      <span class="text-[10px] tracking-widest text-blue-400 font-extrabold uppercase relative -top-1">
+        Climate Engineering
+      </span>
+    </div>
+
+    <nav class="hidden lg:flex items-center space-x-10 text-xs tracking-widest text-slate-400 uppercase font-bold">
+      <button onclick="switchTab('home')" id="nav-home" class="transition-all duration-300 hover:text-blue-400 relative py-2 text-blue-400">
+        Comfort Core
+        <span id="indicator-home" class="absolute bottom-0 left-0 w-full h-[2px] bg-blue-500 shadow-[0_0_10px_#3b82f6]"></span>
+      </button>
+      
+      <button onclick="switchTab('services')" id="nav-services" class="transition-all duration-300 hover:text-blue-400 relative py-2">
+        3D Showcase
+        <span id="indicator-services" class="absolute bottom-0 left-0 w-full h-[2px] bg-blue-500 shadow-[0_0_10px_#3b82f6] hidden"></span>
+      </button>
+      
+      <button onclick="switchTab('tech')" id="nav-tech" class="transition-all duration-300 hover:text-blue-400 relative py-2">
+        Airway Technology
+        <span id="indicator-tech" class="absolute bottom-0 left-0 w-full h-[2px] bg-blue-500 shadow-[0_0_10px_#3b82f6] hidden"></span>
+      </button>
+
+      <button onclick="switchTab('gallery')" id="nav-gallery" class="transition-all duration-300 hover:text-blue-400 relative py-2">
+        Portfolio Gallery
+        <span id="indicator-gallery" class="absolute bottom-0 left-0 w-full h-[2px] bg-blue-500 shadow-[0_0_10px_#3b82f6] hidden"></span>
+      </button>
+    </nav>
+
+    <div>
+      <button onclick="switchTab('contact')" class="relative px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest text-white transition-all duration-300 border-b-4 border-blue-700 bg-gradient-to-r from-blue-600 to-blue-500 hover:border-b-2 hover:translate-y-[2px] active:translate-y-[4px] active:border-b-0 shadow-[0_4px_15px_rgba(59,130,246,0.3)]">
+        Configure System
+      </button>
+    </div>
+  </header>
+
+  <!-- --- HERO SPLIT SIMULATION LAB --- -->
+  <section class="relative w-full min-h-[92vh] grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden border-b border-slate-900">
+    
+    <!-- Settings Engine Console: Left 4 Columns -->
+    <div class="lg:col-span-4 bg-gradient-to-br from-[#050712] via-[#0b1022] to-[#03060f] p-8 md:p-12 flex flex-col justify-between border-r border-slate-900 relative z-30">
+      
+      <div class="space-y-8 my-auto">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 bg-blue-950/40 rounded-full border border-blue-800/30 text-[10px] text-blue-400 font-mono tracking-wider">
+          <svg class="w-3.5 h-3.5 text-blue-400 animate-spin" style="animation-duration: 6s;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707"/></svg>
+          <span>ACTIVE COMFORT BLUEPRINT</span>
+        </div>
+        
+        <div class="space-y-4">
+          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-none">
+            Comfort <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-blue-100">
+              Engineered
+            </span> <br/>
+            To Perform.
+          </h2>
+          <p class="text-slate-400 text-sm font-light leading-relaxed">
+            Expert air conditioning, hydronic heating, and clean filtration setups designed cleanly from scratch to integrate with luxury architectural structures.
+          </p>
+        </div>
+
+        <!-- Simulated Digital Thermostat Core Widget -->
+        <div class="bg-[#0b0f20]/90 backdrop-blur border border-blue-900/30 p-6 rounded-2xl space-y-6 shadow-2xl relative">
+          <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+            <span class="text-xs uppercase tracking-widest text-blue-400 font-bold flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              <span>Thermal Setpoints</span>
+            </span>
+            <span class="text-[10px] text-teal-400 flex items-center gap-1 font-mono uppercase bg-teal-950/40 px-2.5 py-0.5 rounded border border-teal-900/30">
+              <span class="w-1.5 h-1.5 bg-teal-400 rounded-full animate-pulse mr-1"></span> Stream Link
+            </span>
+          </div>
+
+          <!-- Range parameter inputs -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  Target Heat Index
+                </span>
+                <span id="temp-display" class="font-semibold text-blue-400 font-mono">21.5°C</span>
+              </div>
+              <input 
+                id="temp-slider"
+                type="range" 
+                min="16" 
+                max="28" 
+                step="0.5"
+                value="21.5" 
+                oninput="updateClimateValues()"
+                class="w-full h-1 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-blue-500" 
+              />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                  Purity Matrix Level
+                </span>
+                <span id="purity-display" class="font-semibold text-emerald-400 font-mono">99.6%</span>
+              </div>
+              <input 
+                id="purity-slider"
+                type="range" 
+                min="90" 
+                max="100" 
+                step="0.1"
+                value="99.6" 
+                oninput="updateClimateValues()"
+                class="w-full h-1 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-emerald-500" 
+              />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Mass Flow Velocity
+                </span>
+                <span id="velocity-display" class="font-semibold text-white font-mono">0.24 m/s</span>
+              </div>
+              <input 
+                id="velocity-slider"
+                type="range" 
+                min="0.05" 
+                max="0.60" 
+                step="0.05"
+                value="0.24" 
+                oninput="updateClimateValues()"
+                class="w-full h-1 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-sky-400" 
+              />
+            </div>
+          </div>
+
+          <!-- Comfort Presets Grid -->
+          <div class="pt-3 border-t border-slate-800">
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold block mb-2 font-mono">Comfort Targets Presets</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setComfortMode('arctic')" id="btn-arctic" class="preset-btn px-3 py-2 text-left rounded-xl transition-all border bg-slate-900/40 text-slate-400 border-slate-800 hover:border-slate-700">
+                <div class="capitalize text-xs font-bold">Arctic Mode</div>
+                <div class="text-[8px] text-slate-500 font-mono mt-0.5">16.5°C | Rapid Cool</div>
+              </button>
+              <button onclick="setComfortMode('eco')" id="btn-eco" class="preset-btn px-3 py-2 text-left rounded-xl transition-all border bg-blue-600/10 text-blue-400 border-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+                <div class="capitalize text-xs font-bold">Eco Mode</div>
+                <div class="text-[8px] text-slate-500 font-mono mt-0.5">22.0°C | Power Save</div>
+              </button>
+              <button onclick="setComfortMode('pure')" id="btn-pure" class="preset-btn px-3 py-2 text-left rounded-xl transition-all border bg-slate-900/40 text-slate-400 border-slate-800 hover:border-slate-700">
+                <div class="capitalize text-xs font-bold">Pure Mode</div>
+                <div class="text-[8px] text-slate-500 font-mono mt-0.5">20.5°C | IAQ Clean</div>
+              </button>
+              <button onclick="setComfortMode('dynamic')" id="btn-dynamic" class="preset-btn px-3 py-2 text-left rounded-xl transition-all border bg-slate-900/40 text-slate-400 border-slate-800 hover:border-slate-700">
+                <div class="capitalize text-xs font-bold">Smart Mode</div>
+                <div class="text-[8px] text-slate-500 font-mono mt-0.5">21.0°C | Auto Loop</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core volume load status -->
+      <div class="mt-8 pt-6 border-t border-slate-900 flex items-center justify-between text-xs text-slate-500">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          Operational Volume:
+        </span>
+        <span class="font-mono text-blue-400 bg-blue-950/20 px-3 py-1 rounded border border-blue-900/30">Ultra-Quiet 14 dB(A)</span>
+      </div>
+    </div>
+
+    <!-- Dynamic 3D WebGL Virtual Climate Simulator: Right 8 Columns -->
+    <div class="lg:col-span-8 bg-[#020409] relative min-h-[480px] lg:min-h-0 flex flex-col justify-between">
+      
+      <!-- Header Controls inside sandbox -->
+      <div class="absolute top-0 left-0 w-full p-6 flex flex-wrap justify-between items-center gap-4 z-20 bg-gradient-to-b from-black/80 to-transparent">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-blue-400 font-extrabold block">Three.js Physics Sandbox</span>
+          <h3 class="text-lg font-bold text-white">Dynamic Flow Projection Module</h3>
+        </div>
+        <div class="flex items-center space-x-2 bg-slate-950/80 backdrop-blur border border-slate-800 px-3.5 py-1.5 rounded-full text-xs">
+          <span class="text-slate-500 font-mono">Sim System Load:</span>
+          <span id="hz-indicator" class="text-blue-400 font-mono font-bold animate-pulse">48 Hz</span>
+        </div>
+      </div>
+
+      <!-- ThreeJS Active Canvas rendering -->
+      <div class="w-full h-full min-h-[450px] lg:min-h-0 flex-grow relative overflow-hidden" id="three-container">
+        <!-- Canvas injected here via script -->
+
+        <!-- Diagnostic overlay info -->
+        <div class="absolute bottom-6 left-6 right-6 z-20 flex justify-between items-end pointer-events-none">
+          <div class="bg-[#060a17]/90 backdrop-blur p-4 rounded-xl border border-blue-900/20 max-w-sm pointer-events-auto shadow-2xl">
+            <span class="text-[9px] uppercase tracking-widest text-blue-400 font-extrabold block mb-1">Vector Field Analytics</span>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-sans">
+              Real-time air molecule path-tracing shows perfect laminar distribution. System routes air seamlessly along ceiling angles (Coanda effect) with zero draft pockets.
+            </p>
+            <div class="mt-3 flex items-center justify-between text-[10px] font-mono text-blue-400 border-t border-slate-800/60 pt-2">
+              <span>REYNOLDS COEF: ~1820</span>
+              <span>FLOW STYLE: Laminar</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 pointer-events-auto">
+            <div class="bg-slate-950/90 backdrop-blur px-4 py-3 rounded-xl border border-slate-800 text-right">
+              <span class="text-[9px] uppercase tracking-widest text-slate-500 font-bold block">License Registry</span>
+              <span class="text-xs text-blue-400 font-mono mt-1 block">License: #325890C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Diagnostics Grid -->
+      <div class="border-t border-slate-900 bg-slate-950/60 p-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div>
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 block font-mono">Energy Efficiency Ratio</span>
+          <span class="text-xs font-semibold text-white">COP 5.68 (Class A Rating)</span>
+        </div>
+        <div class="border-l border-slate-900">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 block font-mono">Fresh Air Induction</span>
+          <span class="text-xs font-semibold text-white">100% HEPA Micro-Screened</span>
+        </div>
+        <div class="border-l border-slate-900">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 block font-mono">Anti-Vibration Damper</span>
+          <span class="text-xs font-semibold text-white">Neoprene Isolator Fitted</span>
+        </div>
+        <div class="border-l border-slate-900">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 block font-mono">Certification Code</span>
+          <span class="text-xs font-semibold text-blue-400">AS 1668.2 Mech Standard</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- TRUST & COMPLETED WORK METRICS --- -->
+  <section class="bg-gradient-to-r from-[#050711] via-[#090d1e] to-[#050711] py-16 px-6 border-b border-slate-950">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <div class="bg-slate-950/50 p-6 rounded-2xl border border-slate-900 text-center space-y-1.5 hover:border-blue-500/20 transition-all duration-300">
+        <div class="text-4xl font-extrabold text-blue-400 font-mono" id="stat-years">0+ Years</div>
+        <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block font-mono">Active Industry Experience</span>
+        <p class="text-xs text-slate-500">Supervised directly on-site by Jay</p>
+      </div>
+
+      <div class="bg-slate-950/50 p-6 rounded-2xl border border-slate-900 text-center space-y-1.5 hover:border-blue-500/20 transition-all duration-300">
+        <div class="text-4xl font-extrabold text-white font-mono" id="stat-projects">0+</div>
+        <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block font-mono">Perfect Installations</span>
+        <p class="text-xs text-slate-500">Bespoke residential & commercial</p>
+      </div>
+
+      <div class="bg-slate-950/50 p-6 rounded-2xl border border-slate-900 text-center space-y-1.5 hover:border-blue-500/20 transition-all duration-300">
+        <div class="text-4xl font-extrabold text-emerald-400 font-mono" id="stat-dispatch">&lt; 0 Mins</div>
+        <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block font-mono">Emergency Response Target</span>
+        <p class="text-xs text-slate-500">Hills District rapid response team</p>
+      </div>
+
+      <div class="bg-slate-950/50 p-6 rounded-2xl border border-slate-900 text-center space-y-1.5 hover:border-blue-500/20 transition-all duration-300">
+        <div class="text-4xl font-extrabold text-blue-400 font-mono" id="stat-rate">0%</div>
+        <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block font-mono">Satisfaction Guarantee</span>
+        <p class="text-xs text-slate-500">Verified 5.0 Google Star Rating</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- ACTIVE TAB VIEWS CONTAINER --- -->
+  <main class="transition-all duration-500">
+    
+    <!-- === COMFORT LANDING PLATFORM (HOME) === -->
+    <div id="tab-home-view" class="tab-view">
+      <section class="py-24 px-6 max-w-7xl mx-auto space-y-16">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <span class="text-blue-400 text-xs uppercase tracking-widest font-extrabold block font-mono">Interactive Showcase</span>
+          <h3 class="text-3xl md:text-4xl font-extrabold text-white">Modern Architectural Climates</h3>
+          <p class="text-slate-400 text-sm font-light">
+            Aero Airconditioning bypasses traditional, noisy HVAC layouts to design high-efficiency, concealed system integrations inside custom ceilings.
+          </p>
+        </div>
+
+        <!-- Carousel Showcase Split Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Selectable Product Divisions -->
+          <div class="lg:col-span-5 space-y-4">
+            <button onclick="selectService(0)" class="service-select-btn w-full text-left p-6 rounded-2xl border transition-all duration-500 flex items-start gap-4 bg-[#0f1424] border-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.15)] scale-[1.02]">
+              <div class="p-3 rounded-xl border bg-blue-600/10 text-blue-400 border-blue-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707"/></svg>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono text-slate-500 uppercase block font-bold">Division 01 / Architectural Grade</span>
+                <h4 class="text-base font-bold text-white mt-1">Silent Linear Ducted Integration</h4>
+              </div>
+            </button>
+
+            <button onclick="selectService(1)" class="service-select-btn w-full text-left p-6 rounded-2xl border transition-all duration-500 flex items-start gap-4 bg-transparent border-slate-900 hover:border-slate-800">
+              <div class="p-3 rounded-xl border bg-slate-950 text-slate-400 border-slate-850">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono text-slate-500 uppercase block font-bold">Division 02 / High Efficiency</span>
+                <h4 class="text-base font-bold text-white mt-1">Variable Refrigerant Flow (VRF)</h4>
+              </div>
+            </button>
+
+            <button onclick="selectService(2)" class="service-select-btn w-full text-left p-6 rounded-2xl border transition-all duration-500 flex items-start gap-4 bg-transparent border-slate-900 hover:border-slate-800">
+              <div class="p-3 rounded-xl border bg-slate-950 text-slate-400 border-slate-850">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono text-slate-500 uppercase block font-bold">Division 03 / Sanctuary Grade</span>
+                <h4 class="text-base font-bold text-white mt-1">Molecular Air Filtration & IAQ</h4>
+              </div>
+            </button>
+          </div>
+
+          <!-- Perspective Glassmorphic Detail Panel -->
+          <div class="lg:col-span-7 bg-[#0b0f1a] border border-blue-950/40 rounded-3xl p-8 relative overflow-hidden min-h-[440px] flex flex-col justify-between shadow-2xl">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="space-y-6">
+              <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/30 px-3 py-1 rounded border border-emerald-900/30 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span> Thermodynamic Schematic Map
+                </span>
+                <span class="text-[10px] text-slate-500 font-mono uppercase font-bold">
+                  Status: Active Loop
+                </span>
+              </div>
+
+              <div class="space-y-4">
+                <h4 id="detail-title" class="text-2xl font-bold text-white">Silent Linear Ducted Integration</h4>
+                <p id="detail-desc" class="text-slate-400 text-xs leading-relaxed font-light">
+                  Custom ducted layouts integrated seamlessly into high-end architectural plans. Mapped strictly to shadow gaps and wall lines using linear slot diffusers.
+                </p>
+              </div>
+
+              <div class="bg-slate-950/60 p-5 rounded-2xl border border-slate-900 space-y-3">
+                <span class="text-[9px] uppercase tracking-widest text-slate-500 font-bold block font-mono">System Core Specifications</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="bg-[#0b0f1e] p-3 rounded-lg border border-slate-850">
+                    <span class="text-[9px] text-blue-400 block font-mono font-bold">Parameter 01</span>
+                    <span id="spec-1" class="text-[11px] text-slate-300 mt-1 block font-medium">Library Silent 12-14 dB(A)</span>
+                  </div>
+                  <div class="bg-[#0b0f1e] p-3 rounded-lg border border-slate-850">
+                    <span class="text-[9px] text-blue-400 block font-mono font-bold">Parameter 02</span>
+                    <span id="spec-2" class="text-[11px] text-slate-300 mt-1 block font-medium">Coanda Airflow Distribution</span>
+                  </div>
+                  <div class="bg-[#0b0f1e] p-3 rounded-lg border border-slate-850">
+                    <span class="text-[9px] text-blue-400 block font-mono font-bold">Parameter 03</span>
+                    <span id="spec-3" class="text-[11px] text-slate-300 mt-1 block font-medium">Zero Visual Clutter</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <h5 class="text-xs text-slate-400 uppercase font-mono tracking-wider font-bold">Aero Service Division</h5>
+                <span class="text-sm font-bold text-white block">Certified Professional Deployment</span>
+              </div>
+
+              <button onclick="switchTab('contact')" class="px-5 py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest text-white transition-all duration-300 border-b-4 border-blue-700 bg-gradient-to-r from-blue-600 to-blue-500 hover:border-b-2 hover:translate-y-[2px] active:translate-y-[4px] active:border-b-0 shadow-[0_4px_15px_rgba(59,130,246,0.3)]">
+                Plan Custom Sizing
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Premium Contractor Yelp & Google Reviews Panel -->
+      <section class="bg-[#060814]/40 py-24 px-6 border-t border-slate-950 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-4 space-y-4">
+            <div class="flex items-center space-x-1 text-yellow-400">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <h3 class="text-3xl font-extrabold text-white">Trust Verified on Every Project</h3>
+            <p class="text-slate-400 text-xs font-light leading-relaxed">
+              Read real testimonials from custom home builders, commercial directors, and luxury homeowners across Baulkham Hills and the Sydney Hills region.
+            </p>
+            <div class="pt-2">
+              <a href="https://www.google.com/maps?cid=AeroAirconditioning" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-xs text-blue-400 hover:text-white font-bold transition-all">
+                Verify on Google Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="bg-[#0b0f1a] p-6 rounded-2xl border border-blue-950/30 space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all duration-300">
+              <span class="text-6xl text-blue-500/5 font-serif font-bold absolute right-4 top-2 pointer-events-none">“</span>
+              <p class="text-slate-300 text-xs italic leading-relaxed">
+                "Jay is incredibly professional, honest, and reliable. I’m very impressed with his excellent work on our architectural linear slot installation. Highly recommended for premium homes."
+              </p>
+              <div class="pt-4 border-t border-slate-900 flex justify-between items-center text-xs">
+                <div>
+                  <span class="font-bold text-white block">Robert Chen</span>
+                  <span class="text-[10px] text-slate-500 uppercase">Residential Lead Architect</span>
+                </div>
+                <span class="text-[10px] bg-slate-950 px-2.5 py-1 rounded text-blue-400 font-mono font-bold">Linear Install</span>
+              </div>
+            </div>
+
+            <div class="bg-[#0b0f1a] p-6 rounded-2xl border border-blue-950/30 space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all duration-300">
+              <span class="text-6xl text-blue-500/5 font-serif font-bold absolute right-4 top-2 pointer-events-none">“</span>
+              <p class="text-slate-300 text-xs italic leading-relaxed">
+                "We had a challenging double-void glass layout. The Aero team engineered a custom solution providing whisper-quiet comfort with completely hidden return plenums. Five star service."
+              </p>
+              <div class="pt-4 border-t border-slate-900 flex justify-between items-center text-xs">
+                <div>
+                  <span class="font-bold text-white block">Sarah Lindqvist</span>
+                  <span class="text-[10px] text-slate-500 uppercase">Hills District Custom Builder</span>
+                </div>
+                <span class="text-[10px] bg-slate-950 px-2.5 py-1 rounded text-blue-400 font-mono font-bold">Ducted Upgrade</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- === 3D SERVICES INDEX === -->
+    <div id="tab-services-view" class="tab-view hidden">
+      <section class="py-24 px-6 max-w-7xl mx-auto space-y-16">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <span class="text-blue-400 text-xs uppercase tracking-widest font-extrabold block font-mono">Blueprints Catalog</span>
+          <h3 class="text-3xl md:text-4xl font-extrabold text-white">Advanced Climate Solutions</h3>
+          <p class="text-slate-400 text-sm font-light font-sans">
+            Explore individual air conditioning, heating, filtration, and architectural ducting services designed and installed cleanly by Aero Airconditioning.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="bg-[#0b0f1a] p-8 rounded-2xl border border-slate-900 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707"/></svg>
+              </div>
+              <h4 class="text-lg font-bold text-white">Silent Linear Ducted Integration</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Custom ducted layouts integrated seamlessly into high-end architectural plans. Mapped strictly to shadow gaps and wall lines using linear slot diffusers.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-900/60 flex justify-between items-center text-xs">
+              <span class="text-[10px] text-slate-500 font-mono uppercase">Architectural Grade</span>
+              <button onclick="switchTab('contact')" class="text-blue-400 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
+                Book Service ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-[#0b0f1a] p-8 rounded-2xl border border-slate-900 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </div>
+              <h4 class="text-lg font-bold text-white">Variable Refrigerant Flow (VRF)</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Micro-zoned cooling systems tailored for multi-room balanced thermal mapping. Adjusts load outputs live to keep spaces uniform at ±0.1°C.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-900/60 flex justify-between items-center text-xs">
+              <span class="text-[10px] text-slate-500 font-mono uppercase">High Efficiency</span>
+              <button onclick="switchTab('contact')" class="text-blue-400 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
+                Book Service ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-[#0b0f1a] p-8 rounded-2xl border border-slate-900 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <h4 class="text-lg font-bold text-white">Molecular Air Filtration & IAQ</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Medical-grade titanium filtration modules working with Heat Recovery Ventilation (HRV) units. Sweeps dust, spores, and VOCs down to 0.1 microns.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-900/60 flex justify-between items-center text-xs">
+              <span class="text-[10px] text-slate-500 font-mono uppercase">Sanctuary Grade</span>
+              <button onclick="switchTab('contact')" class="text-blue-400 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
+                Book Service ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-[#0b0f1a] p-8 rounded-2xl border border-slate-900 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h4 class="text-lg font-bold text-white">Preventative System Audit</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Rigorous mechanical checking verifying coil compression pressures, thermodynamic index levels, fan balances, and electrical control loops.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-900/60 flex justify-between items-center text-xs">
+              <span class="text-[10px] text-slate-500 font-mono uppercase">Lifecycle Care</span>
+              <button onclick="switchTab('contact')" class="text-blue-400 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
+                Book Service ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="bg-[#0b0f1a] p-8 rounded-2xl border border-slate-900 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h4 class="text-lg font-bold text-white">24/7 Rapid Incident Dispatch</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Emergency on-site diagnostics, split condenser replacements, and fan core restorations supervised directly by specialist technician Jay.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-900/60 flex justify-between items-center text-xs">
+              <span class="text-[10px] text-slate-500 font-mono uppercase">Express Response</span>
+              <button onclick="switchTab('contact')" class="text-blue-400 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
+                Book Service ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="bg-[#0b0f1a] p-8 rounded-2xl border border-slate-900 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              </div>
+              <h4 class="text-lg font-bold text-white">Smart Thermostat Automation</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Unified automation interfaces mapping environmental parameters with high-end control cores such as Control4, Savant, and Crestron platforms.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-900/60 flex justify-between items-center text-xs">
+              <span class="text-[10px] text-slate-500 font-mono uppercase">Automation Core</span>
+              <button onclick="switchTab('contact')" class="text-blue-400 hover:text-white font-bold uppercase tracking-wider flex items-center gap-1">
+                Book Service ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- === AIRWAY TECHNOLOGY LAB === -->
+    <div id="tab-tech-view" class="tab-view hidden">
+      <section class="py-24 px-6 max-w-7xl mx-auto space-y-16">
+        <div class="text-center space-y-3 max-w-2xl mx-auto border-b border-slate-900 pb-8">
+          <span class="text-blue-400 text-xs uppercase tracking-widest font-extrabold block font-mono">Scientific Frameworks</span>
+          <h3 class="text-3xl md:text-4xl font-extrabold text-white">Thermodynamic Airway Mechanics</h3>
+          <p class="text-slate-400 text-sm font-light">
+            Discover the technical details driving high-COP (Coefficient of Performance) heat exchangers, multi-split balancing, and active linear slot diffusers.
+          </p>
+        </div>
+
+        <!-- Interactive Tech Stage select triggers -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <button onclick="selectTechTab('filtration')" id="tech-tab-filtration" class="tech-tab-btn p-4 rounded-xl text-center border transition-all bg-blue-600/10 border-blue-400 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+            <svg class="w-5 h-5 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span class="text-xs font-semibold block">Molecular IAQ Filter</span>
+          </button>
+          <button onclick="selectTechTab('cooling')" id="tech-tab-cooling" class="tech-tab-btn p-4 rounded-xl text-center border transition-all bg-slate-950/60 border-slate-900 text-slate-400 hover:border-slate-800">
+            <svg class="w-5 h-5 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707"/></svg>
+            <span class="text-xs font-semibold block">Coanda Convection Slots</span>
+          </button>
+          <button onclick="selectTechTab('control')" id="tech-tab-control" class="tech-tab-btn p-4 rounded-xl text-center border transition-all bg-slate-950/60 border-slate-900 text-slate-400 hover:border-slate-800">
+            <svg class="w-5 h-5 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            <span class="text-xs font-semibold block">BACnet Automation</span>
+          </button>
+          <button onclick="selectTechTab('heatRecovery')" id="tech-tab-heatRecovery" class="tech-tab-btn p-4 rounded-xl text-center border transition-all bg-slate-950/60 border-slate-900 text-slate-400 hover:border-slate-800">
+            <svg class="w-5 h-5 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="text-xs font-semibold block">Heat Exchange HRV</span>
+          </button>
+        </div>
+
+        <!-- Detailed Interactive Blueprint rendering block -->
+        <div class="bg-[#0b0f1a] border border-blue-950/40 rounded-3xl p-8 md:p-12 shadow-2xl">
+          
+          <!-- Filtration subview -->
+          <div id="tech-filtration" class="tech-detail-view grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs uppercase tracking-widest text-blue-400 font-extrabold block font-mono">Active IAQ Sweep</span>
+              <h4 class="text-2xl font-bold text-white">Titanium Dioxide Electrostatic Capture</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Air is drawn through specialized titanium dioxide chambers illuminated by ozone-free ultraviolet sterilizers. This breaks down molecular pathogens, volatile chemicals, and pollen down to 0.1 microns.
+              </p>
+              <div class="grid grid-cols-2 gap-4 text-xs font-mono">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                  <span class="text-slate-500 block">STANDARD RATING</span>
+                  <span class="text-emerald-400 font-bold text-sm">99.97% HEPA H14</span>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                  <span class="text-slate-500 block">DECAY TIME</span>
+                  <span class="text-white font-bold text-sm">Continuous Cycle</span>
+                </div>
+              </div>
+            </div>
+            <div class="bg-slate-950/60 p-6 rounded-2xl border border-slate-900 flex justify-center">
+              <svg viewBox="0 0 400 200" class="w-full max-w-sm h-auto text-slate-700">
+                <rect x="10" y="10" width="380" height="180" rx="16" fill="none" stroke="currentColor" stroke-width="1" />
+                <line x1="160" y1="30" x2="160" y2="170" stroke="#2563eb" stroke-width="2.5" />
+                <line x1="240" y1="30" x2="240" y2="170" stroke="rgb(16, 185, 129)" stroke-width="3.5" />
+                <circle cx="50" cy="100" r="5" fill="#ef4444" class="animate-float" />
+                <circle cx="80" cy="140" r="3.5" fill="#ef4444" />
+                <path d="M 160 100 Q 200 100 240 100" fill="none" stroke="#2563eb" stroke-width="2" class="animate-flow-line" />
+                <circle cx="310" cy="100" r="2.5" fill="rgb(16, 185, 129)" />
+                <circle cx="340" cy="120" r="2.5" fill="rgb(16, 185, 129)" />
+                <text x="110" y="25" fill="#2563eb" font-size="8" font-family="monospace">PRE-FILTER</text>
+                <text x="250" y="25" fill="rgb(16, 185, 129)" font-size="8" font-family="monospace">HEPA CORES</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Cooling subview -->
+          <div id="tech-cooling" class="tech-detail-view hidden grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs uppercase tracking-widest text-blue-400 font-extrabold block font-mono">Convective Flow Mechanics</span>
+              <h4 class="text-2xl font-bold text-white">How Coanda Flow Distributes Air Safely</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Standard AC registers release drafts straight down, resulting in cold spots and drafty rooms. Aero designs linear slot plenums that trace ceiling edges, guiding airflow along ceiling planes (Coanda Effect) to let cool air settle naturally and evenly.
+              </p>
+              <div class="grid grid-cols-2 gap-4 text-xs font-mono">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                  <span class="text-slate-500 block">STANDARD VELOCITY</span>
+                  <span class="text-white font-bold text-sm">0.12 - 0.15 m/s</span>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                  <span class="text-slate-500 block">AIRFLOW GRADIENT</span>
+                  <span class="text-emerald-400 font-bold text-sm">Balanced Convection</span>
+                </div>
+              </div>
+            </div>
+            <div class="bg-slate-950/60 p-8 rounded-3xl border border-blue-950/40 flex justify-center shadow-2xl">
+              <svg viewBox="0 0 400 220" class="w-full max-w-sm h-auto text-slate-700">
+                <rect x="10" y="10" width="380" height="200" rx="16" fill="none" stroke="currentColor" stroke-width="1" />
+                <path d="M 330 40 Q 230 40 130 80 T 50 170" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,6" class="animate-flow-line" />
+                <path d="M 330 50 Q 240 52 150 90 T 70 170" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.4" />
+                <text x="260" y="30" fill="#2563eb" font-size="10" font-family="monospace" font-weight="bold">LINEAR SLOT PLENUM</text>
+                <text x="40" y="195" fill="#64748b" font-size="9" font-family="monospace">GRADUAL CONVECTIVE DRIFT</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Control subview -->
+          <div id="tech-control" class="tech-detail-view hidden grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs uppercase tracking-widest text-blue-400 font-extrabold block font-mono">Unified Automation</span>
+              <h4 class="text-2xl font-bold text-white">Full integration with Luxury Smart Homes</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light font-sans">
+                Command temperature schedules, target humidity zones, energy tracking systems, and active fresh-air cycles directly from Crestron, Control4, and Savant interfaces.
+              </p>
+              <ul class="space-y-2 text-xs font-mono text-slate-300">
+                <li class="flex items-center gap-2">✓ Modbus & BACnet communication protocols</li>
+                <li class="flex items-center gap-2">✓ Proactive compressor maintenance telemetry</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/60 p-6 rounded-2xl border border-slate-900 flex justify-center">
+              <svg viewBox="0 0 400 200" class="w-full max-w-sm h-auto text-slate-700">
+                <rect x="10" y="10" width="380" height="180" rx="16" fill="none" stroke="currentColor" stroke-width="1" />
+                <rect x="150" y="60" width="100" height="80" fill="none" stroke="#2563eb" stroke-width="2.5" />
+                <circle cx="200" cy="100" r="14" fill="none" stroke="#2563eb" stroke-width="1.5" />
+                <line x1="80" y1="100" x2="150" y2="100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,2" />
+                <line x1="250" y1="100" x2="320" y2="100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,2" />
+                <text x="160" y="50" fill="#2563eb" font-size="9" font-family="monospace">SMART API BOARD</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Heat Recovery subview -->
+          <div id="tech-heatRecovery" class="tech-detail-view hidden grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <span class="text-xs uppercase tracking-widest text-blue-400 font-extrabold block font-mono">Thermodynamic HRV</span>
+              <h4 class="text-2xl font-bold text-white">Heat Recovery Core Ventilation</h4>
+              <p class="text-slate-400 text-xs leading-relaxed font-light">
+                Extract biological stale indoor air without wasting structural thermal mass. HRV systems pass air currents through cross-flow plates, transferring heat parameters to incoming fresh fresh airflow vectors.
+              </p>
+              <div class="grid grid-cols-2 gap-4 text-xs font-mono">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                  <span class="text-slate-500 block">ENERGY EXCHANGE CAP</span>
+                  <span class="text-white font-bold text-sm">Up to 84% Efficiency</span>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                  <span class="text-slate-500 block">VENTILATION STANDARDS</span>
+                  <span class="text-emerald-400 font-bold text-sm">AS 1668 Compliant</span>
+                </div>
+              </div>
+            </div>
+            <div class="bg-slate-950/60 p-6 rounded-2xl border border-slate-900 flex justify-center">
+              <svg viewBox="0 0 400 200" class="w-full max-w-sm h-auto text-slate-700">
+                <rect x="10" y="10" width="380" height="180" rx="16" fill="none" stroke="currentColor" stroke-width="1" />
+                <path d="M 40 40 L 360 160" stroke="#3b82f6" stroke-width="3" />
+                <path d="M 40 160 L 360 40" stroke="#ef4444" stroke-width="3" />
+                <rect x="150" y="55" width="100" height="90" fill="#03060f" stroke="#2563eb" stroke-width="2" />
+                <text x="172" y="105" fill="#2563eb" font-size="9" font-family="monospace">CORE X-PLATE</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- === PORTFOLIO GALLERY === -->
+    <div id="tab-gallery-view" class="tab-view hidden">
+      <section class="py-24 px-6 max-w-7xl mx-auto space-y-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-900 pb-8 gap-4">
+          <div class="space-y-2">
+            <span class="text-blue-400 text-xs uppercase tracking-widest font-extrabold block font-mono">Completed Work</span>
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white">Climates Mapped & Installed</h3>
+          </div>
+          
+          <!-- Filter toggles -->
+          <div class="flex items-center space-x-2 bg-slate-950 p-1.5 rounded-lg border border-slate-850 text-xs">
+            <button onclick="filterGallery('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-md font-bold uppercase transition-all bg-blue-600 text-white">all</button>
+            <button onclick="filterGallery('residential')" id="filter-residential" class="filter-btn px-4 py-2 rounded-md font-bold uppercase transition-all text-slate-400 hover:text-white">residential</button>
+            <button onclick="filterGallery('commercial')" id="filter-commercial" class="filter-btn px-4 py-2 rounded-md font-bold uppercase transition-all text-slate-400 hover:text-white">commercial</button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Project 1 -->
+          <div class="gallery-item residential bg-[#0b0f1a] rounded-2xl border border-slate-900 overflow-hidden cursor-pointer group hover:border-blue-500/20 transition-all duration-300" onclick="openProjectModal(0)">
+            <div class="h-48 overflow-hidden relative">
+              <div class="absolute inset-0 bg-blue-950/10 group-hover:bg-transparent transition-all duration-300 z-10"></div>
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="The Glasshouse" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex justify-between items-center text-xs font-mono">
+                <span class="text-blue-400 font-bold uppercase">Baulkham Hills, NSW</span>
+                <span class="text-slate-500 uppercase">residential</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">The Glasshouse Residence</h4>
+              <p class="text-slate-400 text-xs line-clamp-2 leading-relaxed font-light">
+                Invisible linear ducted integration inside a double-void glass villa. All airflow modules were concealed cleanly along structural columns.
+              </p>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="gallery-item residential bg-[#0b0f1a] rounded-2xl border border-slate-900 overflow-hidden cursor-pointer group hover:border-blue-500/20 transition-all duration-300" onclick="openProjectModal(1)">
+            <div class="h-48 overflow-hidden relative">
+              <div class="absolute inset-0 bg-blue-950/10 group-hover:bg-transparent transition-all duration-300 z-10"></div>
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Brutalist Concrete Pavilion" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex justify-between items-center text-xs font-mono">
+                <span class="text-blue-400 font-bold uppercase">Castle Hill Estate</span>
+                <span class="text-slate-500 uppercase">residential</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">Brutalist Concrete Pavilion</h4>
+              <p class="text-slate-400 text-xs line-clamp-2 leading-relaxed font-light">
+                A timber and concrete architectural home integrated with multi-split low-profile VRF climate systems, balanced to neutralize solar gain.
+              </p>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="gallery-item commercial bg-[#0b0f1a] rounded-2xl border border-slate-900 overflow-hidden cursor-pointer group hover:border-blue-500/20 transition-all duration-300" onclick="openProjectModal(2)">
+            <div class="h-48 overflow-hidden relative">
+              <div class="absolute inset-0 bg-blue-950/10 group-hover:bg-transparent transition-all duration-300 z-10"></div>
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Medical Innovation Offices" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex justify-between items-center text-xs font-mono">
+                <span class="text-blue-400 font-bold uppercase">Norwest Business Park</span>
+                <span class="text-slate-500 uppercase">commercial</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">Medical Innovation Offices</h4>
+              <p class="text-slate-400 text-xs line-clamp-2 leading-relaxed font-light">
+                Roof package setups served with titanium-coated photocatalytic sterilization arrays, securing biological particulate clean indices.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Project Modal -->
+        <div id="project-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-6 hidden">
+          <div class="bg-[#0b0f1a] border border-blue-900/30 rounded-3xl max-w-2xl w-full p-8 space-y-6 relative shadow-2xl">
+            <button onclick="closeProjectModal()" class="absolute top-6 right-6 p-2 rounded-full bg-slate-950 text-slate-400 hover:text-white border border-slate-900 transition-colors">
+              ✕
+            </button>
+
+            <div class="space-y-2">
+              <span id="modal-location" class="text-xs uppercase tracking-widest text-blue-400 font-extrabold">Baulkham Hills, NSW</span>
+              <h3 id="modal-title" class="text-2xl font-bold text-white">The Glasshouse Residence</h3>
+            </div>
+
+            <p id="modal-desc" class="text-slate-400 text-xs leading-relaxed font-light">
+              Invisible linear ducted integration inside a double-void glass villa. All airflow modules were concealed cleanly along structural columns.
+            </p>
+
+            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900 space-y-3">
+              <span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold block font-mono">Spec Sheet Parameters</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                <div class="bg-[#0b0f1a] p-3 rounded-lg border border-slate-850">
+                  <span class="text-[9px] text-blue-400 block font-bold">Parameter 01</span>
+                  <span id="modal-spec-1" class="text-[11px] text-slate-300 mt-1 block font-medium">Capacity: 22.4 kW Output</span>
+                </div>
+                <div class="bg-[#0b0f1a] p-3 rounded-lg border border-slate-850">
+                  <span class="text-[9px] text-blue-400 block font-bold">Parameter 02</span>
+                  <span id="modal-spec-2" class="text-[11px] text-slate-300 mt-1 block font-medium">Zone count: 8 Independent</span>
+                </div>
+                <div class="bg-[#0b0f1a] p-3 rounded-lg border border-slate-850">
+                  <span class="text-[9px] text-blue-400 block font-bold">Parameter 03</span>
+                  <span id="modal-spec-3" class="text-[11px] text-slate-300 mt-1 block font-medium">Acoustics: NR12 Threshold</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-900">
+              <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-lg border border-slate-900 hover:border-slate-800 text-slate-300 text-xs font-bold uppercase tracking-wider transition-colors">
+                Close Blueprint
+              </button>
+              <button onclick="closeProjectModal(); switchTab('contact');" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                Plan Similar Space
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- === QUOTE CONFIGURATOR (CONTACT) === -->
+    <div id="tab-contact-view" class="tab-view hidden">
+      <section class="py-24 px-6 max-w-4xl mx-auto font-sans">
+        <div class="bg-[#0b0f1a] border border-blue-950/40 rounded-3xl p-8 md:p-12 space-y-8 shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full blur-[110px] pointer-events-none"></div>
+          
+          <div class="text-center space-y-2 border-b border-slate-900 pb-6">
+            <span class="text-blue-400 text-xs uppercase tracking-widest font-extrabold block font-mono">System Modeler</span>
+            <h3 class="text-3xl font-light text-white">Climate System Configurator</h3>
+            <p class="text-slate-400 text-xs font-light">
+              Input your property details to calculate thermal dynamics and recommended sizing specifications live.
+            </p>
+          </div>
+
+          <div id="configulator-form">
+            <!-- Step indicators -->
+            <div class="flex justify-between items-center text-xs text-slate-500 font-mono mb-8">
+              <span id="step-indicator-1" class="text-blue-400 font-bold">01 Structural Setup</span>
+              <span class="w-12 h-[1px] bg-slate-900"></span>
+              <span id="step-indicator-2" class="">02 Dimensions & Loads</span>
+              <span class="w-12 h-[1px] bg-slate-900"></span>
+              <span id="step-indicator-3" class="">03 Registration Details</span>
+            </div>
+
+            <!-- STEP 1: Space Type -->
+            <div id="config-step-1" class="space-y-4">
+              <label class="text-xs uppercase tracking-wider text-slate-400 block font-bold font-mono">Choose structural environment style</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button type="button" onclick="setBuildingType('Architectural Residence', this)" class="building-type-btn p-4 text-left rounded-xl border text-xs font-semibold transition-all bg-blue-600/10 border-blue-400 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+                  Architectural Residence
+                </button>
+                <button type="button" onclick="setBuildingType('Concealed Multi-Zone Ducted', this)" class="building-type-btn p-4 text-left rounded-xl border text-xs font-semibold transition-all bg-slate-950 border-slate-900 text-slate-400 hover:border-slate-800">
+                  Concealed Multi-Zone Ducted
+                </button>
+                <button type="button" onclick="setBuildingType('Commercial Work Office', this)" class="building-type-btn p-4 text-left rounded-xl border text-xs font-semibold transition-all bg-slate-950 border-slate-900 text-slate-400 hover:border-slate-800">
+                  Commercial Work Office
+                </button>
+                <button type="button" onclick="setBuildingType('System Sizing Audit / Repair', this)" class="building-type-btn p-4 text-left rounded-xl border text-xs font-semibold transition-all bg-slate-950 border-slate-900 text-slate-400 hover:border-slate-800">
+                  System Sizing Audit / Repair
+                </button>
+              </div>
+
+              <div class="pt-6 flex justify-end">
+                <button type="button" onclick="goToConfigStep(2)" class="px-6 py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest text-white transition-all duration-300 border-b-4 border-blue-700 bg-gradient-to-r from-blue-600 to-blue-500 hover:border-b-2 hover:translate-y-[2px] active:translate-y-[4px] active:border-b-0 shadow-[0_4px_15px_rgba(59,130,246,0.3)]">
+                  Next Step
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: Dimensions & Loads -->
+            <div id="config-step-2" class="space-y-6 hidden">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                  <label class="text-[10px] text-slate-500 block mb-1 font-mono uppercase font-bold">Floor Surface Area (sqm)</label>
+                  <input 
+                    id="input-area"
+                    type="number" 
+                    value="175" 
+                    oninput="recalculateSizingReport()"
+                    class="w-full bg-slate-950 border border-slate-900 rounded-lg p-3 text-white text-xs font-mono focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-500 block mb-1 font-mono uppercase font-bold">Avg Ceiling Height (m)</label>
+                  <input 
+                    id="input-height"
+                    type="number" 
+                    step="0.1"
+                    value="3.1" 
+                    oninput="recalculateSizingReport()"
+                    class="w-full bg-slate-950 border border-slate-900 rounded-lg p-3 text-white text-xs font-mono focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-500 block mb-1 font-mono uppercase font-bold font-bold">Solar Glazing Factor</label>
+                  <select 
+                    id="input-exposure"
+                    onchange="recalculateSizingReport()"
+                    class="w-full bg-slate-950 border border-slate-900 rounded-lg p-3 text-white text-xs focus:outline-none focus:border-blue-500"
+                  >
+                    <option value="Standard">Standard</option>
+                    <option value="High Exposure">High Exposure</option>
+                    <option value="Double Glazed">Double Glazed</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Calculated Thermal outputs -->
+              <div class="bg-slate-950 border border-slate-900 p-5 rounded-2xl space-y-3 text-center shadow-lg">
+                <span class="text-[10px] text-blue-400 font-mono tracking-widest uppercase block font-bold">Live Load Output Assessment</span>
+                <div class="grid grid-cols-3 gap-4">
+                  <div>
+                    <span class="text-[9px] text-slate-500 block font-mono">EST. REQ OUTPUT</span>
+                    <span id="report-output" class="text-sm font-bold text-white font-mono">23.9 kW</span>
+                  </div>
+                  <div>
+                    <span class="text-[9px] text-slate-500 block font-mono">AIRFLOW VOLUME</span>
+                    <span id="report-airflow" class="text-sm font-bold text-white font-mono">2930 m³/h</span>
+                  </div>
+                  <div>
+                    <span class="text-[9px] text-slate-500 block font-mono">ZONING CORES</span>
+                    <span id="report-zones" class="text-sm font-bold text-white font-mono">5 Zones</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-6 flex justify-between">
+                <button type="button" onclick="goToConfigStep(1)" class="text-slate-400 hover:text-slate-200 text-xs font-bold uppercase tracking-widest">
+                  Back
+                </button>
+                <button type="button" onclick="goToConfigStep(3)" class="px-6 py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest text-white transition-all duration-300 border-b-4 border-blue-700 bg-gradient-to-r from-blue-600 to-blue-500 hover:border-b-2 hover:translate-y-[2px] active:translate-y-[4px] active:border-b-0 shadow-[0_4px_15px_rgba(59,130,246,0.3)]">
+                  Next Step
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: Registration Details -->
+            <div id="config-step-3" class="space-y-4 hidden">
+              <label class="text-xs uppercase tracking-wider text-slate-400 block font-bold font-mono">Registry Submission Credentials</label>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-[9px] text-slate-500 block mb-1">FULL NAME</label>
+                  <input 
+                    id="input-name"
+                    type="text" 
+                    required
+                    placeholder="e.g. Richard Branson"
+                    class="w-full bg-slate-950 border border-slate-900 rounded-lg p-3 text-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="text-[9px] text-slate-500 block mb-1 font-bold">CONTACT MOBILE NUMBER</label>
+                  <input 
+                    id="input-phone"
+                    type="tel" 
+                    required
+                    placeholder="e.g. 0413 990 938"
+                    class="w-full bg-slate-950 border border-slate-900 rounded-lg p-3 text-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label class="text-[9px] text-slate-500 block mb-1">PROJECT SUBURB</label>
+                  <input 
+                    id="input-suburb"
+                    type="text" 
+                    value="Baulkham Hills, NSW"
+                    class="w-full bg-slate-950 border border-slate-900 rounded-lg p-3 text-white text-xs focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="pt-6 flex justify-between">
+                <button type="button" onclick="goToConfigStep(2)" class="text-slate-400 hover:text-slate-200 text-xs font-bold uppercase tracking-widest">
+                  Back
+                </button>
+                <button type="button" onclick="submitConfiguration()" class="px-8 py-3 rounded-lg font-bold text-xs uppercase tracking-widest text-white transition-all duration-300 border-b-4 border-emerald-700 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:border-b-2 hover:translate-y-[2px] active:translate-y-[4px] active:border-b-0 shadow-[0_4px_15px_rgba(16,185,129,0.3)]">
+                  Register Study
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Completion screen -->
+          <div id="configulator-success" class="text-center py-12 space-y-6 hidden">
+            <div class="w-16 h-16 rounded-full bg-emerald-950 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-900/40">
+              <span class="text-2xl">✓</span>
+            </div>
+            <h4 class="text-2xl font-bold text-white">Sizing Profile Completed</h4>
+            <p class="text-slate-400 text-xs max-w-md mx-auto leading-relaxed font-light">
+              Thank you, <span id="success-name" class="text-white font-semibold">Liam</span>. Based on the spatial layout parameters for your space, we calculated a recommended cooling load output of <span id="success-output" class="text-blue-400 font-bold font-mono">23.9 kW</span> with a targeted <span id="success-zones" class="text-blue-400 font-bold font-mono">5 zones setup</span>.
+            </p>
+            <p class="text-slate-500 text-[10px] font-sans">
+              Lead HVAC technician Jay will contact you on <span id="success-phone" class="text-slate-300 font-mono font-bold">0413 990 938</span> in less than 2 hours to confirm system specifics.
+            </p>
+            <button onclick="resetConfiguration()" class="mt-6 text-xs text-blue-400 hover:text-white font-semibold uppercase tracking-wider font-mono">
+              Calculate New Layout
+            </button>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- --- EXECUTIVE STARK FOOTER --- -->
+  <footer class="bg-black py-16 px-6 border-t border-slate-900 text-slate-400">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+      <div class="space-y-4">
+        <h4 class="text-lg font-light tracking-widest text-white uppercase">
+          AERO AIRCONDITIONING
+        </h4>
+        <p class="text-xs text-slate-500 leading-relaxed font-light">
+          Master-crafted mechanical environments. Engineered strictly around double-height voids, minimal architectural margins, and whisper acoustics. Under the direction of expert engineer Jay.
+        </p>
+        <div class="text-xs flex items-center space-x-2 text-slate-500">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse"></span>
+          <span>Available for direct commissions Sydney-wide</span>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4 font-mono">Core Solutions</h5>
+        <ul class="space-y-2 text-xs font-light">
+          <li><button onclick="switchTab('tech')" class="hover:text-blue-400 transition-colors">In-Ceiling Linear VRF Systems</button></li>
+          <li><button onclick="switchTab('tech')" class="hover:text-blue-400 transition-colors">High Efficiency Heat Recovery (HRV)</button></li>
+          <li><button onclick="switchTab('tech')" class="hover:text-blue-400 transition-colors">Ducted High Velocity Infiltration</button></li>
+          <li><button onclick="switchTab('tech')" class="hover:text-blue-400 transition-colors">Photocatalytic IAQ Purifying Cores</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4 font-mono">Sydney Lab</h5>
+        <ul class="space-y-2 text-xs font-light text-slate-500">
+          <li class="flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            57 Jasper Rd, Baulkham Hills NSW 2153
+          </li>
+          <li>License: #325890C (HVAC & Mechanical Services)</li>
+          <li>Hours: Mon - Fri: 7:00 AM - 5:00 PM</li>
+          <li class="flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 011.94.724l-.547 3.522a1 1 0 01-1.012.839H6.07a8 8 0 005.816 5.816v-.66a1 1 0 01.839-1.012l3.49-.547a1 1 0 011.129 1.243V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            Direct Cell: 0413 990 938
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4 font-mono">Aero Standards</h5>
+        <div class="space-y-4">
+          <div class="flex items-center space-x-2 bg-slate-900/40 p-3 rounded-lg border border-slate-800">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            <div>
+              <span class="text-[10px] text-slate-450 uppercase block font-bold">AS 1668.2 compliant</span>
+              <span class="text-[9px] text-slate-500 font-mono">Licensed Sydney Specialists</span>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-600 leading-normal font-light font-mono">
+            Every design includes professional Airflow Path CFD simulation ensuring complete draft elimination.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-900/60 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-600 gap-4">
+      <span>&copy; <span id="current-year">2026</span> Aero Airconditioning. All Rights Reserved. Crafted with absolute precision.</span>
+      <div class="flex space-x-6 font-mono">
+        <button onclick="switchTab('home')" class="hover:text-blue-400 transition-colors">Legal & Compliance</button>
+        <span>•</span>
+        <button onclick="switchTab('home')" class="hover:text-blue-400 transition-colors">Architect Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- JAVASCRIPT SYSTEM ENGINE --- -->
+  <script>
+    // Set Year
+    document.getElementById('current-year').innerText = new Date().getFullYear();
+
+    // Haptics System
+    function playTactileSound(frequency = 587.33, duration = 0.12) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+        gain.gain.setValueAtTime(0.015, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // Active Tab Navigation
+    function switchTab(tabName) {
+      playTactileSound(659.25, 0.08);
+      
+      // Hide all views
+      document.querySelectorAll('.tab-view').forEach(view => {
+        view.classList.add('hidden');
+      });
+      // Show selected view
+      const activeView = document.getElementById(`tab-${tabName}-view`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      // Update Nav Indicators
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('text-blue-400');
+      });
+      document.querySelectorAll('nav span').forEach(ind => {
+        ind.classList.add('hidden');
+      });
+
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      const activeInd = document.getElementById(`indicator-${tabName}`);
+      if (activeBtn) activeBtn.classList.add('text-blue-400');
+      if (activeInd) activeInd.classList.remove('hidden');
+    }
+
+    // Thermostat Sliders logic
+    let targetTemp = 21.5;
+    let purityRate = 99.6;
+    let airVelocity = 0.24;
+    let currentPreset = 'eco';
+    let compressorHz = 48;
+
+    function updateClimateValues() {
+      targetTemp = parseFloat(document.getElementById('temp-slider').value);
+      purityRate = parseFloat(document.getElementById('purity-slider').value);
+      airVelocity = parseFloat(document.getElementById('velocity-slider').value);
+
+      document.getElementById('temp-display').innerText = targetTemp.toFixed(1) + '°C';
+      document.getElementById('purity-display').innerText = purityRate.toFixed(1) + '%';
+      document.getElementById('velocity-display').innerText = airVelocity.toFixed(2) + ' m/s';
+
+      // Live Hertz calculations based on velocity & temperature settings
+      compressorHz = Math.round(30 + (airVelocity * 80) + (24 - targetTemp) * 3);
+      document.getElementById('hz-indicator').innerText = compressorHz + ' Hz';
+      
+      playTactileSound(440 + targetTemp * 10, 0.04);
+    }
+
+    function setComfortMode(mode) {
+      currentPreset = mode;
+      
+      // Update UI classes
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = "preset-btn px-3 py-2 text-left rounded-xl transition-all border bg-slate-900/40 text-slate-400 border-slate-800 hover:border-slate-700";
+      });
+      const activeBtn = document.getElementById(`btn-${mode}`);
+      if (activeBtn) {
+        activeBtn.className = "preset-btn px-3 py-2 text-left rounded-xl transition-all border bg-blue-600/10 text-blue-400 border-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]";
+      }
+
+      if (mode === 'arctic') {
+        targetTemp = 16.5; purityRate = 99.1; airVelocity = 0.52;
+      } else if (mode === 'eco') {
+        targetTemp = 22.0; purityRate = 99.7; airVelocity = 0.18;
+      } else if (mode === 'pure') {
+        targetTemp = 20.5; purityRate = 99.9; airVelocity = 0.28;
+      } else if (mode === 'dynamic') {
+        targetTemp = 21.0; purityRate = 99.6; airVelocity = 0.35;
+      }
+
+      document.getElementById('temp-slider').value = targetTemp;
+      document.getElementById('purity-slider').value = purityRate;
+      document.getElementById('velocity-slider').value = airVelocity;
+
+      updateClimateValues();
+    }
+
+    // Dynamic Sizer calculations
+    let currentBuildingType = "Architectural Residence";
+
+    function setBuildingType(type, element) {
+      playTactileSound(523.25, 0.05);
+      currentBuildingType = type;
+      document.querySelectorAll('.building-type-btn').forEach(btn => {
+        btn.className = "building-type-btn p-4 text-left rounded-xl border text-xs font-semibold transition-all bg-slate-950 border-slate-900 text-slate-400 hover:border-slate-800";
+      });
+      element.className = "building-type-btn p-4 text-left rounded-xl border text-xs font-semibold transition-all bg-blue-600/10 border-blue-400 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]";
+    }
+
+    function goToConfigStep(step) {
+      playTactileSound(587.33, 0.08);
+      document.getElementById('config-step-1').classList.add('hidden');
+      document.getElementById('config-step-2').classList.add('hidden');
+      document.getElementById('config-step-3').classList.add('hidden');
+      
+      document.getElementById(`config-step-${step}`).classList.remove('hidden');
+
+      // Indicators update
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById(`step-indicator-${i}`);
+        if (i <= step) {
+          ind.className = "text-blue-400 font-bold";
+        } else {
+          ind.className = "";
+        }
+      }
+    }
+
+    let sizingKw = 23.9;
+    let sizingAirflow = 2930;
+    let sizingZones = 5;
+
+    function recalculateSizingReport() {
+      const area = parseInt(document.getElementById('input-area').value) || 0;
+      const height = parseFloat(document.getElementById('input-height').value) || 0;
+      const exposure = document.getElementById('input-exposure').value;
+
+      const baseLoad = area * (height * 44);
+      let coef = 1.0;
+      if (exposure === 'High Exposure') coef = 1.25;
+      if (exposure === 'Double Glazed') coef = 0.85;
+
+      sizingKw = Math.round(((baseLoad * coef) / 1000) * 10) / 10;
+      sizingAirflow = Math.round(area * height * 5.4);
+      sizingZones = Math.ceil(area / 38);
+
+      document.getElementById('report-output').innerText = sizingKw + ' kW';
+      document.getElementById('report-airflow').innerText = sizingAirflow + ' m³/h';
+      document.getElementById('report-zones').innerText = sizingZones + ' Zones';
+    }
+
+    function submitConfiguration() {
+      const name = document.getElementById('input-name').value;
+      const phone = document.getElementById('input-phone').value;
+
+      if (!name || !phone) {
+        alert("Please enter your name and phone number so specialist Jay can reach you.");
+        return;
+      }
+
+      playTactileSound(1046.50, 0.2);
+
+      document.getElementById('configulator-form').classList.add('hidden');
+      document.getElementById('configulator-success').classList.remove('hidden');
+
+      document.getElementById('success-name').innerText = name;
+      document.getElementById('success-output').innerText = sizingKw + ' kW';
+      document.getElementById('success-zones').innerText = sizingZones + ' Zones';
+      document.getElementById('success-phone').innerText = phone;
+    }
+
+    function resetConfiguration() {
+      playTactileSound(440, 0.1);
+      document.getElementById('configulator-form').classList.remove('hidden');
+      document.getElementById('configulator-success').classList.add('hidden');
+      document.getElementById('input-name').value = "";
+      document.getElementById('input-phone').value = "";
+      goToConfigStep(1);
+    }
+
+    // Technology Section subview toggle
+    function selectTechTab(tabId) {
+      playTactileSound(440, 0.05);
+      document.querySelectorAll('.tech-tab-btn').forEach(btn => {
+        btn.className = "tech-tab-btn p-4 rounded-xl text-center border transition-all bg-slate-950/60 border-slate-900 text-slate-400 hover:border-slate-800";
+      });
+      document.getElementById(`tech-tab-${tabId}`).className = "tech-tab-btn p-4 rounded-xl text-center border transition-all bg-blue-600/10 border-blue-400 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.15)]";
+
+      document.querySelectorAll('.tech-detail-view').forEach(view => {
+        view.classList.add('hidden');
+      });
+      document.getElementById(`tech-${tabId}`).classList.remove('hidden');
+    }
+
+    // Active Service Showcase
+    const serviceSpecs = [
+      {
+        title: "Silent Linear Ducted Integration",
+        desc: "Custom ducted layouts integrated seamlessly into high-end architectural plans. Mapped strictly to shadow gaps and wall lines using linear slot diffusers.",
+        specs: ["Library Silent 12-14 dB(A)", "Coanda Airflow Distribution", "Zero Visual Clutter"]
+      },
+      {
+        title: "Variable Refrigerant Flow (VRF)",
+        desc: "Micro-zoned cooling systems tailored for multi-room balanced thermal mapping. Adjusts load outputs live to keep spaces uniform at ±0.1°C.",
+        specs: ["Up to 36% Power Reduction", "Simultaneous Heat Recovery", "Brushless Inverter Cores"]
+      },
+      {
+        title: "Molecular Air Filtration & IAQ",
+        desc: "Medical-grade titanium filtration modules working with Heat Recovery Ventilation (HRV) units. Sweeps dust, spores, and VOCs down to 0.1 microns.",
+        specs: ["Electrostatic HEPA Capture", "Continuous Airflow Exchange", "Ozone-Free Photocatalysis"]
+      }
+    ];
+
+    function selectService(index) {
+      playTactileSound(523.25, 0.05);
+      
+      // Update sidebar buttons
+      document.querySelectorAll('.service-select-btn').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = "service-select-btn w-full text-left p-6 rounded-2xl border transition-all duration-500 flex items-start gap-4 bg-[#0f1424] border-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.15)] scale-[1.02]";
+          btn.querySelector('.p-3').className = "p-3 rounded-xl border bg-blue-600/10 text-blue-400 border-blue-400";
+        } else {
+          btn.className = "service-select-btn w-full text-left p-6 rounded-2xl border transition-all duration-500 flex items-start gap-4 bg-transparent border-slate-900 hover:border-slate-800";
+          btn.querySelector('.p-3').className = "p-3 rounded-xl border bg-slate-950 text-slate-400 border-slate-850";
+        }
+      });
+
+      // Update detail card
+      const data = serviceSpecs[index];
+      document.getElementById('detail-title').innerText = data.title;
+      document.getElementById('detail-desc').innerText = data.desc;
+      document.getElementById('spec-1').innerText = data.specs[0];
+      document.getElementById('spec-2').innerText = data.specs[1];
+      document.getElementById('spec-3').innerText = data.specs[2];
+    }
+
+    // Project Gallery Modal
+    const projects = [
+      {
+        title: "The Glasshouse Residence",
+        location: "Baulkham Hills, NSW",
+        desc: "Invisible linear ducted integration inside a double-void glass villa. All airflow modules were concealed cleanly along structural columns.",
+        specs: ["Capacity: 22.4 kW Output", "Zone count: 8 Independent", "Acoustics: NR12 Threshold"]
+      },
+      {
+        title: "Brutalist Concrete Pavilion",
+        location: "Castle Hill Estate",
+        desc: "A timber and concrete architectural home integrated with multi-split low-profile VRF climate systems, balanced to neutralize solar gain.",
+        specs: ["Capacity: 28.0 kW Output", "Inverter Style: Variable", "Efficiency: COP 5.82 Index"]
+      },
+      {
+        title: "Medical Innovation Offices",
+        location: "Norwest Business Park",
+        desc: "Roof package setups served with titanium-coated photocatalytic sterilization arrays, securing biological particulate clean indices.",
+        specs: ["Airflow: 4,200 l/s Volume", "HEPA Standard: H14 Certified", "Control Loop: BACnet Link"]
+      }
+    ];
+
+    function openProjectModal(index) {
+      playTactileSound(523, 0.1);
+      const data = projects[index];
+      document.getElementById('modal-title').innerText = data.title;
+      document.getElementById('modal-location').innerText = data.location;
+      document.getElementById('modal-desc').innerText = data.desc;
+      document.getElementById('modal-spec-1').innerText = data.specs[0];
+      document.getElementById('modal-spec-2').innerText = data.specs[1];
+      document.getElementById('modal-spec-3').innerText = data.specs[2];
+
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      playTactileSound(330, 0.05);
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    function filterGallery(category) {
+      playTactileSound(440, 0.05);
+      
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = "filter-btn px-4 py-2 rounded-md font-bold uppercase transition-all text-slate-400 hover:text-white";
+      });
+      document.getElementById(`filter-${category}`).className = "filter-btn px-4 py-2 rounded-md font-bold uppercase transition-all bg-blue-600 text-white";
+
+      // Toggle display
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // Incremental Counters Animation
+    function startStatsCounter() {
+      const stats = { years: 15, completions: 1420, dispatch: 30, rate: 100 };
+      const duration = 2000;
+      const steps = 50;
+      const stepTime = duration / steps;
+      let tick = 0;
+
+      const timer = setInterval(() => {
+        tick++;
+        const currentYears = Math.min(Math.round((stats.years / steps) * tick), stats.years);
+        const currentCompletions = Math.min(Math.round((stats.completions / steps) * tick), stats.completions);
+        const currentDispatch = Math.min(Math.round((stats.dispatch / steps) * tick), stats.dispatch);
+        const currentRate = Math.min(Math.round((stats.rate / steps) * tick), stats.rate);
+
+        document.getElementById('stat-years').innerText = currentYears + '+ Years';
+        document.getElementById('stat-projects').innerText = currentCompletions + '+';
+        document.getElementById('stat-dispatch').innerText = '< ' + currentDispatch + ' Mins';
+        document.getElementById('stat-rate').innerText = currentRate + '%';
+
+        if (tick >= steps) clearInterval(timer);
+      }, stepTime);
+    }
+
+    window.onload = function() {
+      startStatsCounter();
+      initThreeEngine();
+    };
+
+    // --- THREE.JS VIRTUAL COMFORTER SCENE ---
+    let scene, camera, renderer, residenceGroup, airParticles, fanPivot;
+    const vectorCount = 150;
+    const driftY = [];
+    const driftRadius = [];
+    const driftAngles = [];
+
+    function initThreeEngine() {
+      const container = document.getElementById('three-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight || 500;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x020409);
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      camera.position.set(5.5, 4.5, 8.5);
+      camera.lookAt(0, 0.6, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      residenceGroup = new THREE.Group();
+      scene.add(residenceGroup);
+
+      // Materials
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.05,
+        metalness: 0.95,
+        transmission: 0.70,
+        ior: 1.5,
+        side: THREE.DoubleSide
+      });
+
+      const concreteMat = new THREE.MeshStandardMaterial({
+        color: 0x181e2e,
+        roughness: 0.8,
+        metalness: 0.3
+      });
+
+      const fanMat = new THREE.MeshStandardMaterial({
+        color: 0x2d3748,
+        roughness: 0.2,
+        metalness: 0.8
+      });
+
+      const platformMat = new THREE.MeshStandardMaterial({
+        color: 0x0c0f1d,
+        roughness: 0.95
+      });
+
+      // Platform
+      const platformGeo = new THREE.BoxGeometry(6.2, 0.18, 6.2);
+      const platform = new THREE.Mesh(platformGeo, platformMat);
+      platform.position.y = -0.09;
+      platform.receiveShadow = true;
+      residenceGroup.add(platform);
+
+      // Structure ground floor
+      const groundFloorGeo = new THREE.BoxGeometry(3.6, 0.9, 2.6);
+      const groundFloor = new THREE.Mesh(groundFloorGeo, concreteMat);
+      groundFloor.position.set(0, 0.45, 0);
+      groundFloor.castShadow = true;
+      groundFloor.receiveShadow = true;
+      residenceGroup.add(groundFloor);
+
+      // Louvers
+      const louverGeo = new THREE.BoxGeometry(0.04, 0.9, 0.15);
+      for (let i = -1.6; i <= 1.6; i += 0.4) {
+        const louver = new THREE.Mesh(louverGeo, concreteMat);
+        louver.position.set(i, 0.45, 1.31);
+        residenceGroup.add(louver);
+      }
+
+      // Upper Deck Glass House
+      const upperDeckGeo = new THREE.BoxGeometry(4.4, 0.95, 2.4);
+      const upperDeck = new THREE.Mesh(upperDeckGeo, glassMat);
+      upperDeck.position.set(0.4, 1.375, 0);
+      residenceGroup.add(upperDeck);
+
+      // Spinning Fans
+      fanPivot = new THREE.Group();
+      fanPivot.position.set(0.4, 1.375, 0);
+      residenceGroup.add(fanPivot);
+
+      const bladeGeo = new THREE.BoxGeometry(0.8, 0.02, 0.08);
+      for (let i = 0; i < 4; i++) {
+        const blade = new THREE.Mesh(bladeGeo, fanMat);
+        blade.rotation.y = (i * Math.PI) / 2;
+        fanPivot.add(blade);
+      }
+
+      // Air diffusers glowing modules
+      const diffuserGeo = new THREE.BoxGeometry(4.0, 0.03, 0.08);
+      const diffuserGlowingMat = new THREE.MeshBasicMaterial({ color: 0x2563eb });
+      const diffuser = new THREE.Mesh(diffuserGeo, diffuserGlowingMat);
+      diffuser.position.set(0.4, 1.82, 0);
+      residenceGroup.add(diffuser);
+
+      // Particles Airflow Vectors
+      const vectorGeometry = new THREE.BufferGeometry();
+      const vectorPositions = new Float32Array(vectorCount * 3);
+
+      for (let i = 0; i < vectorCount; i++) {
+        const x = (Math.random() - 0.5) * 4.0 + 0.4;
+        const y = Math.random() * 0.95 + 0.9;
+        const z = (Math.random() - 0.5) * 2.2;
+
+        vectorPositions[i * 3] = x;
+        vectorPositions[i * 3 + 1] = y;
+        vectorPositions[i * 3 + 2] = z;
+
+        driftY.push(Math.random() * 0.015 + 0.005);
+        driftRadius.push(Math.random() * 0.4 + 0.15);
+        driftAngles.push(Math.random() * Math.PI * 2);
+      }
+
+      vectorGeometry.setAttribute('position', new THREE.BufferAttribute(vectorPositions, 3));
+      
+      const vectorPointsMat = new THREE.PointsMaterial({
+        color: 0x2563eb,
+        size: 0.04,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending
+      });
+
+      airParticles = new THREE.Points(vectorGeometry, vectorPointsMat);
+      residenceGroup.add(airParticles);
+
+      // Lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+      scene.add(ambientLight);
+
+      const mainSpotLight = new THREE.DirectionalLight(0xffffff, 1.2);
+      mainSpotLight.position.set(5, 6, 5);
+      mainSpotLight.castShadow = true;
+      scene.add(mainSpotLight);
+
+      const warmAmbientLight = new THREE.PointLight(0x3b82f6, 1.5, 12);
+      warmAmbientLight.position.set(-2.5, 2.2, -2.5);
+      scene.add(warmAmbientLight);
+
+      // Mouse Panning Interactions
+      let targetRotY = 0;
+      let targetRotX = 0;
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const xNorm = ((e.clientX - rect.left) / width) * 2 - 1;
+        const yNorm = -((e.clientY - rect.top) / height) * 2 + 1;
+        targetRotY = xNorm * 0.4;
+        targetRotX = yNorm * 0.15;
+      });
+
+      // Render loop
+      function runThreeLoop() {
+        requestAnimationFrame(runThreeLoop);
+
+        // Smooth Panning
+        residenceGroup.rotation.y += (targetRotY - residenceGroup.rotation.y) * 0.05 + 0.0008;
+        residenceGroup.rotation.x += (targetRotX - residenceGroup.rotation.x) * 0.05;
+
+        // Spin turbine
+        if (fanPivot) {
+          fanPivot.rotation.y += airVelocity * 0.8;
+        }
+
+        // Animate air particle streams
+        if (airParticles) {
+          const pos = airParticles.geometry.attributes.position.array;
+          const speedScale = airVelocity * 2.2;
+
+          for (let i = 0; i < vectorCount; i++) {
+            pos[i * 3 + 1] -= driftY[i] * speedScale;
+            if (pos[i * 3 + 1] < 0.95) {
+              pos[i * 3 + 1] = 1.8; // cycle back to ceiling
+            }
+          }
+          airParticles.geometry.attributes.position.needsUpdate = true;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      runThreeLoop();
+
+      // Resize Safety
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight || 500;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      });
+    }
+  </script>
+</body>
+</html>
